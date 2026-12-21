@@ -6,7 +6,7 @@ This is a production-ready ASP.NET Core Web API template using the **Controller 
 
 - **Clean Architecture Layout**: Domain, Application, Infrastructure, and WebApp projects with inward dependencies
 - **Controller-Based API**: Traditional MVC-style controllers with attribute routing
-- **Entity Framework Core**: Database abstraction with support for SQLite (dev) and PostgreSQL (production)
+- **Entity Framework Core**: Database abstraction with SQLite and optional PostgreSQL and SQL Server providers
 - **Authentication & Authorization**: JWT-based authentication with customizable policies
 - **Health Checks**: Comprehensive health check endpoints for monitoring
 - **Rate Limiting**: Built-in rate limiting with IP-based partitioning
@@ -32,7 +32,6 @@ src/
 ├── ExampleTemplate.Infrastructure/
 │   ├── Database/        # EF Core contexts and provider implementations
 │   │   └── EntityFramework/
-│   │       └── PostgreSql/
 │   ├── Extensions/      # Infrastructure dependency registration
 │   └── HealthChecks/    # Infrastructure health checks
 └── ExampleTemplate.WebApp/
@@ -63,7 +62,12 @@ The WebApp project is the composition root. It registers Application services an
 ### Prerequisites
 
 - .NET 10.0 SDK or later
+<!--#if (includePostgres) -->
 - PostgreSQL (optional, for production database)
+<!--#endif -->
+<!--#if (includeSqlServer) -->
+- SQL Server (optional, for production database)
+<!--#endif -->
 
 ### Configuration
 
@@ -72,8 +76,8 @@ Update `appsettings.json` or use user secrets:
 ```json
 {
   "Database": {
-    "Provider": "sqlite",  // or "postgresql"
-    "ConnectionString": "" // Required for PostgreSQL
+    "Provider": "sqlite",
+    "ConnectionString": ""
   },
   "RateLimits": [
     {
@@ -146,6 +150,7 @@ Used by default for local development. No connection string required.
 }
 ```
 
+<!--#if (includePostgres) -->
 ### PostgreSQL (Production)
 
 ```json
@@ -156,6 +161,20 @@ Used by default for local development. No connection string required.
   }
 }
 ```
+<!--#endif -->
+
+<!--#if (includeSqlServer) -->
+### SQL Server (Production)
+
+```json
+{
+  "Database": {
+    "Provider": "sqlserver",
+    "ConnectionString": "Server=localhost;Database=mydb;User Id=sa;Password=yourStrong(!)Password;TrustServerCertificate=True"
+  }
+}
+```
+<!--#endif -->
 
 ## Middleware Pipeline
 
@@ -211,6 +230,8 @@ The template supports conditional features via preprocessor directives:
 
 - `#if includeAuth` - JWT authentication and authorization
 - `#if requireApiKey` - API key middleware
+- `--includePostgres true` - PostgreSQL provider, context, and test container
+- `--includeSqlServer true` - SQL Server provider, context, and test container
 
 ## License
 

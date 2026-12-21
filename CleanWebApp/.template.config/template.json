@@ -22,10 +22,58 @@
       "datatype": "bool",
       "defaultValue": "false",
       "description": "If communication with the API should require an API Key be provider in each request header."
+    },
+    "includePostgres": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Include the PostgreSQL Entity Framework Core provider."
+    },
+    "includeSqlServer": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Include the SQL Server Entity Framework Core provider."
     }
   },
   "specialCustomOperations": {
     "**/integration.runsettings": {
+      "operations": [
+        {
+          "type": "conditional",
+          "configuration": {
+            "style": "block",
+            "startToken": "<!--",
+            "endToken": "-->"
+          }
+        }
+      ]
+    },
+    "**/*.csproj": {
+      "operations": [
+        {
+          "type": "conditional",
+          "configuration": {
+            "style": "block",
+            "startToken": "<!--",
+            "endToken": "-->"
+          }
+        }
+      ]
+    },
+    "**/*.props": {
+      "operations": [
+        {
+          "type": "conditional",
+          "configuration": {
+            "style": "block",
+            "startToken": "<!--",
+            "endToken": "-->"
+          }
+        }
+      ]
+    },
+    "README.md": {
       "operations": [
         {
           "type": "conditional",
@@ -64,6 +112,20 @@
           "exclude": [
             "src/ExampleTemplate.WebApp/Middleware/ApiKeyMiddleware.cs",
             "test/ExampleTemplate.WebApp.Tests/IntegrationTests/BuiltIn/ApiKeyMiddlewareTests.cs"
+          ]
+        },
+        {
+          "condition": "(!includePostgres)",
+          "exclude": [
+            "src/ExampleTemplate.Infrastructure/Database/EntityFramework/PostgreSql/**",
+            "test/ExampleTemplate.WebApp.Tests/Setup/Databases/PostresqlLifeCycleHandler.cs"
+          ]
+        },
+        {
+          "condition": "(!includeSqlServer)",
+          "exclude": [
+            "src/ExampleTemplate.Infrastructure/Database/EntityFramework/SqlServer/**",
+            "test/ExampleTemplate.WebApp.Tests/Setup/Databases/SqlServerLifeCycleHandler.cs"
           ]
         }
       ]
