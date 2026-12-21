@@ -26,10 +26,11 @@ public sealed class PostgreSqlIntegrationTestLifeCycle
 
         Environment.SetEnvironmentVariable("ApiKey", "test-api-key-12345");
 
-        Environment.SetEnvironmentVariable("RateLimit__Enabled", "false");
-        Environment.SetEnvironmentVariable("RateLimit__PermitLimit", "1");
-        Environment.SetEnvironmentVariable("RateLimit__WindowSeconds", "1");
-        Environment.SetEnvironmentVariable("RateLimit__QueueLimit", "0");
+        Environment.SetEnvironmentVariable("RateLimits__0__PolicyName", "global");
+        Environment.SetEnvironmentVariable("RateLimits__0__Enabled", "false");
+        Environment.SetEnvironmentVariable("RateLimits__0__PermitLimit", "1");
+        Environment.SetEnvironmentVariable("RateLimits__0__WindowSeconds", "1");
+        Environment.SetEnvironmentVariable("RateLimits__0__QueueLimit", "0");
 
         var contextOptions = new DbContextOptionsBuilder<PostgresAppDbContext>()
             .UseNpgsql(connectionString)

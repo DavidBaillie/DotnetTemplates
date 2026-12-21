@@ -75,12 +75,22 @@ Update `appsettings.json` or use user secrets:
     "Provider": "sqlite",  // or "postgresql"
     "ConnectionString": "" // Required for PostgreSQL
   },
-  "RateLimit": {
-    "Enabled": true,
-    "PermitLimit": 100,
-    "WindowSeconds": 60,
-    "QueueLimit": 0
-  },
+  "RateLimits": [
+    {
+      "PolicyName": "global",
+      "Enabled": true,
+      "PermitLimit": 100,
+      "WindowSeconds": 60,
+      "QueueLimit": 0
+    },
+    {
+      "PolicyName": "strict",
+      "Enabled": true,
+      "PermitLimit": 10,
+      "WindowSeconds": 60,
+      "QueueLimit": 0
+    }
+  ],
   "ApiKey": "your-api-key-here",
   "Authentication": {
     "WellKnownEndpoint": "https://your-identity-provider/.well-known/openid-configuration",
