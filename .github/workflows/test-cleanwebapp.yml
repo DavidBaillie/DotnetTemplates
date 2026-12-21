@@ -22,8 +22,10 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         include-auth: [true, false]
         require-api-key: [true, false]
+        include-postgres: [true, false]
+        include-sql-server: [true, false]
         
-    name: Test CleanWebApp (OS=${{ matrix.os }}, Auth=${{ matrix.include-auth }}, ApiKey=${{ matrix.require-api-key }})
+    name: Test CleanWebApp (OS=${{ matrix.os }}, Auth=${{ matrix.include-auth }}, ApiKey=${{ matrix.require-api-key }}, PostgreSQL=${{ matrix.include-postgres }}, SqlServer=${{ matrix.include-sql-server }})
     
     steps:
     - name: Checkout repository
@@ -46,7 +48,7 @@ jobs:
       shell: bash
       working-directory: test-project
       run: |
-        dotnet new cleanwebapp --name TestProject --includeAuth ${{ matrix.include-auth }} --requireApiKey ${{ matrix.require-api-key }}
+        dotnet new cleanwebapp --name TestProject --includeAuth ${{ matrix.include-auth }} --requireApiKey ${{ matrix.require-api-key }} --includePostgres ${{ matrix.include-postgres }} --includeSqlServer ${{ matrix.include-sql-server }}
         
     - name: Display generated files
       shell: bash
@@ -80,7 +82,7 @@ jobs:
       if: runner.os == 'Linux' && always()
       uses: actions/upload-artifact@v7
       with:
-        name: test-results-cleanwebapp-${{ matrix.os }}-auth${{ matrix.include-auth }}-apikey${{ matrix.require-api-key }}
+        name: test-results-cleanwebapp-${{ matrix.os }}-auth${{ matrix.include-auth }}-apikey${{ matrix.require-api-key }}-postgres${{ matrix.include-postgres }}-sqlserver${{ matrix.include-sql-server }}
         path: test-project/**/test-results.trx
         
   test-summary:
