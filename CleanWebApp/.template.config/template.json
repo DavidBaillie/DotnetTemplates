@@ -38,14 +38,14 @@
         {
           "condition": "(!includeAuth)",
           "exclude": [
-            "ExampleTemplate.WebApp.Tests/Setup/Authentication/**"
+            "test/ExampleTemplate.WebApp.Tests/Setup/Authentication/**"
           ]
         },
         {
           "condition": "(!requireApiKey)",
           "exclude": [
-            "ExampleTemplate.WebApp/Middleware/ApiKeyMiddleware.cs",
-            "ExampleTemplate.WebApp.Tests/IntegrationTests/BuiltIn/ApiKeyMiddlewareTests.cs"
+            "src/ExampleTemplate.WebApp/Middleware/ApiKeyMiddleware.cs",
+            "test/ExampleTemplate.WebApp.Tests/IntegrationTests/BuiltIn/ApiKeyMiddlewareTests.cs"
           ]
         }
       ]

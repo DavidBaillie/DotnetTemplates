@@ -20,27 +20,30 @@ This is a production-ready ASP.NET Core Web API template using the **Controller 
 ## Project Structure
 
 ```
-ExampleTemplate.Domain/
-├── Constants/         # Domain constants
-├── Models/Options/   # Strongly typed configuration models
-└── Validation/        # Validation attributes and rules
+src/
+├── Directory.Build.props # Shared source project package references
+├── ExampleTemplate.Domain/
+│   ├── Constants/       # Domain constants
+│   ├── Models/Options/ # Strongly typed configuration models
+│   └── Validation/      # Validation attributes and rules
+├── ExampleTemplate.Application/
+│   ├── Extensions/      # Application service registration
+│   └── Interfaces/      # Service interfaces and application ports
+├── ExampleTemplate.Infrastructure/
+│   ├── Database/        # EF Core contexts and provider implementations
+│   │   └── EntityFramework/
+│   │       └── PostgreSql/
+│   ├── Extensions/      # Infrastructure dependency registration
+│   └── HealthChecks/    # Infrastructure health checks
+└── ExampleTemplate.WebApp/
+    ├── Controllers/     # API controllers
+    ├── Middleware/      # HTTP middleware
+    ├── Policies/        # Authorization policies
+    └── Properties/      # Launch settings
 
-ExampleTemplate.Application/
-├── Extensions/        # Application service registration
-└── Interfaces/        # Service interfaces and application ports
-
-ExampleTemplate.Infrastructure/
-├── Database/          # EF Core contexts and provider implementations
-│   └── EntityFramework/
-│       └── PostgreSql/
-├── Extensions/        # Infrastructure dependency registration
-└── HealthChecks/      # Infrastructure health checks
-
-ExampleTemplate.WebApp/
-├── Controllers/       # API controllers
-├── Middleware/        # HTTP middleware
-├── Policies/          # Authorization policies
-└── Properties/        # Launch settings
+test/
+├── Directory.Build.props # Shared test project package references
+└── ExampleTemplate.WebApp.Tests/ # Integration tests and test infrastructure
 ```
 
 ## Dependency Direction
@@ -89,7 +92,7 @@ Update `appsettings.json` or use user secrets:
 ### Running the Application
 
 ```bash
-dotnet run --project ExampleTemplate.WebApp
+dotnet run --project src/ExampleTemplate.WebApp
 ```
 
 Navigate to `https://localhost:7177/swagger` to view the API documentation.
@@ -165,25 +168,25 @@ Run tests with different configurations:
 ### Basic Tests (No Auth, No API Key)
 
 ```bash
-dotnet test CleanWebApp/ExampleTemplate.WebApp.Tests/ExampleTemplate.WebApp.Tests.csproj
+dotnet test test/ExampleTemplate.WebApp.Tests/ExampleTemplate.WebApp.Tests.csproj
 ```
 
 ### Test with API Key Required
 
 ```bash
-dotnet test CleanWebApp/ExampleTemplate.WebApp.Tests/ExampleTemplate.WebApp.Tests.csproj -p:DefineConstants="requireApiKey"
+dotnet test test/ExampleTemplate.WebApp.Tests/ExampleTemplate.WebApp.Tests.csproj -p:DefineConstants="requireApiKey"
 ```
 
 ### Test with Authentication
 
 ```bash
-dotnet test CleanWebApp/ExampleTemplate.WebApp.Tests/ExampleTemplate.WebApp.Tests.csproj -p:DefineConstants="includeAuth"
+dotnet test test/ExampleTemplate.WebApp.Tests/ExampleTemplate.WebApp.Tests.csproj -p:DefineConstants="includeAuth"
 ```
 
 ### Test with Both API Key and Authentication
 
 ```bash
-dotnet test CleanWebApp/ExampleTemplate.WebApp.Tests/ExampleTemplate.WebApp.Tests.csproj -p:DefineConstants="requireApiKey%3BincludeAuth"
+dotnet test test/ExampleTemplate.WebApp.Tests/ExampleTemplate.WebApp.Tests.csproj -p:DefineConstants="requireApiKey%3BincludeAuth"
 ```
 
 Note: Use `%3B` (URL-encoded semicolon) to separate multiple define constants, or use semicolon directly: `"requireApiKey;includeAuth"`.
