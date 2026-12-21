@@ -173,6 +173,10 @@ The application uses the following middleware pipeline:
 
 ## Testing
 
+The test project loads shared environment variables from
+[integration.runsettings](./test/ExampleTemplate.WebApp.Tests/integration.runsettings) automatically.
+Generated projects include JWT and API key test values only when `includeAuth` and `requireApiKey` are enabled, respectively.
+
 Run tests with different configurations:
 
 ### Basic Tests (No Auth, No API Key)

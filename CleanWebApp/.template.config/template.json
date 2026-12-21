@@ -24,6 +24,20 @@
       "description": "If communication with the API should require an API Key be provider in each request header."
     }
   },
+  "specialCustomOperations": {
+    "**/integration.runsettings": {
+      "operations": [
+        {
+          "type": "conditional",
+          "configuration": {
+            "style": "block",
+            "startToken": "<!--",
+            "endToken": "-->"
+          }
+        }
+      ]
+    }
+  },
   "sources": [
     {
       "modifiers": [

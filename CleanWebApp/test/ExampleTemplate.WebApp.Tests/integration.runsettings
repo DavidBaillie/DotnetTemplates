@@ -1,0 +1,19 @@
+<RunSettings>
+  <RunConfiguration>
+    <EnvironmentVariables>
+      <Database__Provider>sqlite</Database__Provider>
+      <!--#if (includeAuth) -->
+      <Authentication__WellKnownEndpoint>https://something.ca</Authentication__WellKnownEndpoint>
+      <Authentication__Issuer>someone</Authentication__Issuer>
+      <!--#endif -->
+      <!--#if (requireApiKey) -->
+      <ApiKey>test-api-key-12345</ApiKey>
+      <!--#endif -->
+      <RateLimits__0__PolicyName>global</RateLimits__0__PolicyName>
+      <RateLimits__0__Enabled>false</RateLimits__0__Enabled>
+      <RateLimits__0__PermitLimit>100</RateLimits__0__PermitLimit>
+      <RateLimits__0__WindowSeconds>1</RateLimits__0__WindowSeconds>
+      <RateLimits__0__QueueLimit>0</RateLimits__0__QueueLimit>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>

@@ -9,6 +9,8 @@ namespace ExampleTemplate.Infrastructure.Database.EntityFramework;
 /// </summary>
 public sealed class SqliteAppDbContext : AppDbContext
 {
+    public const string DEFAULT_CONNECTION_STRING = "Data Source=AppDb;Mode=Memory;Cache=Shared";
+
     /// <summary>
     /// Special object used with the sqlite runtime to make sure at least one connection remains open to the in-memory 
     /// database. If all connections close the runtime will delete the database until a new connection opens. 
@@ -21,7 +23,7 @@ public sealed class SqliteAppDbContext : AppDbContext
 
         public ConnectionPersistor()
         {
-            connection = new SqliteConnection("DataSource=:memory:");
+            connection = new SqliteConnection(DEFAULT_CONNECTION_STRING);
             connection.Open();
         }
 

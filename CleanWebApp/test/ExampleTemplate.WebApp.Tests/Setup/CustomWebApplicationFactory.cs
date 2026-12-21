@@ -18,9 +18,7 @@ public sealed class CustomWebApplicationFactory
     {
         base.ConfigureWebHost(builder);
 
-        // Discard the default configuration sources (appsettings.json and
-        // appsettings.{Environment}.json) so tests rely solely on the
-        // environment variables provided by the test lifecycle.
+        // Use test-host environment variables instead of appsettings files.
         builder.ConfigureAppConfiguration(config =>
         {
             config.Sources.Clear();
