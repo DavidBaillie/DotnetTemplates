@@ -28,7 +28,7 @@ public sealed class PostgreSqlIntegrationTestLifeCycle
 
         Environment.SetEnvironmentVariable("RateLimits__0__PolicyName", "global");
         Environment.SetEnvironmentVariable("RateLimits__0__Enabled", "false");
-        Environment.SetEnvironmentVariable("RateLimits__0__PermitLimit", "1");
+        Environment.SetEnvironmentVariable("RateLimits__0__PermitLimit", "100000");
         Environment.SetEnvironmentVariable("RateLimits__0__WindowSeconds", "1");
         Environment.SetEnvironmentVariable("RateLimits__0__QueueLimit", "0");
 

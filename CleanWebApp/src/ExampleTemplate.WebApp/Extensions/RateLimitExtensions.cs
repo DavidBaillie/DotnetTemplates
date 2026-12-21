@@ -54,7 +54,7 @@ public static class RateLimitExtensions
                 var globalLimits = rateLimitOptions.FirstOrDefault(x =>
                     x.PolicyName.Equals(GLOBAL_LIMIT_POLICY_KEY, StringComparison.InvariantCultureIgnoreCase));
 
-                if (globalLimits is null)
+                if (globalLimits is null || !globalLimits.Enabled)
                     return RateLimitPartition.GetNoLimiter(GLOBAL_LIMIT_POLICY_KEY);
 
                 var ipAddress = context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
