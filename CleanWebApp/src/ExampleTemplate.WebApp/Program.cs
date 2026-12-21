@@ -1,10 +1,7 @@
 #if includeAuth
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
-using ExampleTemplate.WebApp.Policies;
+using ExampleTemplate.WebApp.Extensions;
 #endif
 using ExampleTemplate.Application.Extensions;
-using ExampleTemplate.Domain.Constants;
 using ExampleTemplate.Infrastructure.Extensions;
 using ExampleTemplate.WebApp.Middleware;
 using ExampleTemplate.Domain.Models.Options;
@@ -40,45 +37,7 @@ public class Program
         });
 
 #if includeAuth
-        var authOptions = new AuthenticationSettings();
-            builder.Configuration.GetSection("Authentication").Bind(authOptions);
-
-        builder.Services
-            .AddOptions<AuthenticationSettings>()
-            .BindConfiguration("Authentication")
-            .ValidateDataAnnotations()
-            .ValidateOnStart();
-
-        builder.Services.AddAuthentication(x =>
-        {
-            x.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
-            x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-        })
-        .AddJwtBearer(x =>
-        {
-#if DEBUG
-            x.RequireHttpsMetadata = false;
-#endif
-
-            x.MapInboundClaims = false;
-            x.MetadataAddress = authOptions.WellKnownEndpoint;
-            x.TokenValidationParameters = new()
-            {
-                ValidateAudience = false,
-                ValidateIssuerSigningKey = true,
-                ValidateIssuer = true,
-                ValidIssuer = authOptions.Issuer
-            };
-        });
-
-        builder.Services
-            .AddScoped<IAuthorizationHandler, AdminRequirementHandler>();
-
-        builder.Services.AddAuthorizationBuilder()
-            .AddPolicy(PolicyNameConstants.ADMIN_POLICY, x =>
-            {
-                x.AddRequirements(new AdminRequirement());
-            });
+        builder.Services.RegisterAuthentication(builder.Configuration);
 #endif
 
         // Add controllers instead of endpoints

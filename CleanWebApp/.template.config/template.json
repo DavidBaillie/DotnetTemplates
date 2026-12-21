@@ -38,6 +38,10 @@
         {
           "condition": "(!includeAuth)",
           "exclude": [
+            "src/ExampleTemplate.Domain/Constants/PolicyNameConstants.cs",
+            "src/ExampleTemplate.Domain/Models/Options/AuthenticationSettings.cs",
+            "src/ExampleTemplate.WebApp/Extensions/AuthenticationExtensions.cs",
+            "src/ExampleTemplate.WebApp/Policies/**",
             "test/ExampleTemplate.WebApp.Tests/Setup/Authentication/**"
           ]
         },
